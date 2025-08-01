@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>लकी नंबर जनरेटर</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: white;
+        }
+        
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            margin-bottom: 20px;
+        }
+        
+        .ad-container {
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 10px;
+        }
+        
+        .note {
+            background: linear-gradient(45deg, #FF9800, #FFD700);
+            color: #1a1a2e;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        h1 {
+            color: #FFD700;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #FFF;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        input[type="date"] {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+        
+        button {
+            background: linear-gradient(45deg, #FFD700, #FF9800);
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .result-container {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        .lucky-number {
+            font-size: 6rem;
+            color: #FFD700;
+            font-weight: 800;
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            animation: pulse 2s infinite;
+        }
+        
+        .message {
+            color: #FFF;
+            font-size: 1.8rem;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        
+        .sub-message {
+            color: #FFF;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        .poetic-line {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            font-size: 1.5rem;
+            font-style: italic;
+            line-height: 1.8;
+            border-left: 4px solid #FFD700;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .poetic-line span {
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        /* Firecracker Animation */
+        .firecracker {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background: #FF5722;
+            border-radius: 2px;
+            z-index: 10;
+        }
+        
+        .explosion {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: explode 1s forwards;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(10);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Stars Animation */
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background-color: #FFF;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+        
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 650px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .note {
+                font-size: 1.1rem;
+            }
+            
+            .lucky-number {
+                font-size: 4rem;
+            }
+            
+            .message {
+                font-size: 1.4rem;
+            }
+            
+            .poetic-line {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="stars-container" id="stars"></div>
+        
+        <div class="note">
+            <i class="fas fa-check-circle"></i> हाँ यह वाकई काम करता है!
+        </div>
+        
+        <h1>लकी नंबर जनरेटर</h1>
+        <div class="tagline">अपनी जन्मतिथि डालें और पाएँ अपना भाग्यशाली अंक!</div>
+        
+        <div class="form-group">
+            <label for="birthdate">अपनी जन्मतिथि दर्ज करें:</label>
+            <input type="date" id="birthdate" required>
+        </div>
+        
+        <button id="generateBtn">
+            <i class="fas fa-magic"></i> लकी नंबर जनरेट करें
+        </button>
+        
+        <div class="result-container" id="result">
+            <div class="message">🎉 आपका आज का लकी नंबर है! 🎉</div>
+            <div class="lucky-number" id="luckyNumber">7</div>
+            <div class="message">बधाई हो! यह आपका लकी नंबर है!</div>
+            
+            <button class="whatsapp-btn" id="whatsappBtn">
+                <i class="fab fa-whatsapp"></i> व्हाट्सएप पर शेयर करें
+            </button>
+            
+            <div class="sub-message">इस नंबर के साथ आपका दिन शुभ हो!</div>
+        </div>
+        
+        <div class="poetic-line" id="poeticLine">
+            "मैं तो अपना लकी नंबर चेक कर लिया,<br>
+            <span>आप भी करें और अपने दिन में इसको इस्तेमाल करें।</span><br>
+            यह इट्स वर्किंग!"
+        </div>
+    </div>
+    
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '0324f2072ed10ab89ab7f2beff180426',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/0324f2072ed10ab89ab7f2beff180426/invoke.js"></script>
+    </div>
+
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '0324f2072ed10ab89ab7f2beff180426',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/0324f2072ed10ab89ab7f2beff180426/invoke.js"></script>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create background stars
+            createStars();
+            
+            const generateBtn = document.getElementById('generateBtn');
+            const resultContainer = document.getElementById('result');
+            const luckyNumberElement = document.getElementById('luckyNumber');
+            const birthdateInput = document.getElementById('birthdate');
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            const poeticLine = document.getElementById('poeticLine');
+            
+            // Initially hide poetic line
+            poeticLine.style.display = 'none';
+            
+            generateBtn.addEventListener('click', function() {
+                if (!birthdateInput.value) {
+                    alert('कृपया अपनी जन्म तिथि दर्ज करें!');
+                    return;
+                }
+                
+                // Generate random lucky number between 1-9
+                const luckyNumber = Math.floor(Math.random() * 9) + 1;
+                
+                // Display the lucky number
+                luckyNumberElement.textContent = luckyNumber;
+                resultContainer.style.display = 'block';
+                poeticLine.style.display = 'block';
+                
+                // Create firecracker animation
+                createFirecrackers();
+            });
+            
+            whatsappBtn.addEventListener('click', function() {
+                const luckyNumber = luckyNumberElement.textContent;
+                const message = `मेरा आज का लकी नंबर है ${luckyNumber}! 🎉\nआप भी अपना लकी नंबर जानें:\n${window.location.href}`;
+                const encodedMessage = encodeURIComponent(message);
+                window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+            });
+            
+            function createStars() {
+                const starsContainer = document.getElementById('stars');
+                const starCount = 150;
+                
+                for (let i = 0; i < starCount; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('star');
+                    
+                    // Random position
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    
+                    // Random size
+                    const size = Math.random() * 3 + 1;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    
+                    // Random animation delay
+                    star.style.animationDelay = `${Math.random() * 5}s`;
+                    
+                    starsContainer.appendChild(star);
+                }
+            }
+            
+            function createFirecrackers() {
+                const container = document.querySelector('.container');
+                const firecrackerCount = 20;
+                
+                for (let i = 0; i < firecrackerCount; i++) {
+                    // Create firecracker
+                    const firecracker = document.createElement('div');
+                    firecracker.classList.add('firecracker');
+                    
+                    // Random position
+                    firecracker.style.left = `${Math.random() * 80 + 10}%`;
+                    firecracker.style.top = `${Math.random() * 40 + 30}%`;
+                    
+                    container.appendChild(firecracker);
+                    
+                    // Create explosion after delay
+                    setTimeout(() => {
+                        // Remove firecracker
+                        firecracker.remove();
+                        
+                        // Create explosion
+                        const explosion = document.createElement('div');
+                        explosion.classList.add('explosion');
+                        
+                        // Position at firecracker location
+                        explosion.style.left = firecracker.style.left;
+                        explosion.style.top = firecracker.style.top;
+                        
+                        // Random explosion color
+                        const colors = ['#FFD700', '#FF5722', '#4CAF50', '#2196F3', '#9C27B0'];
+                        explosion.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                        
+                        container.appendChild(explosion);
+                        
+                        // Remove explosion after animation
+                        setTimeout(() => {
+                            explosion.remove();
+                        }, 1000);
+                        
+                    }, 500 + Math.random() * 500);
+                }
+            }
+            
+            // Set max date to today
+            const today = new Date().toISOString().split('T')[0];
+            birthdateInput.setAttribute('max', today);
+            
+            // Set initial focus to date input
+            birthdateInput.focus();
+        });
+    </script>
+</body>
+</html>
